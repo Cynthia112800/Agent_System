@@ -6,7 +6,7 @@ from sqlalchemy.orm import sessionmaker
 
 
 def ensure_default_user():
-    from database.models import EduUser, Students, LearningRecords, EduChat, EduResource, Conversation
+    from database.models import EduUser, Students, Conversation
     from database import crud
 
     db = SessionLocal()

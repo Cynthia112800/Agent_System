@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from passlib.context import CryptContext
-from .models import EduUser, EduChat, Students, EduResource, LearningRecords
+from .models import EduUser, Students
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 

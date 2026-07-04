@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, DateTime, Numeric, Date, JSON, func
+from sqlalchemy import Column, Integer, String, Text, DateTime, JSON, Numeric, Date, func
 from sqlalchemy.sql import func
 from .connect import Base
 
@@ -12,17 +12,6 @@ class EduUser(Base):
     nickname = Column(String(50))
     major = Column(String(50))
     create_time = Column(DateTime, default=func.now())
-
-# 对话记录表
-class EduChat(Base):
-    __tablename__ = "edu_chat"
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    user_id = Column(Integer)
-    session_id = Column(String(100))
-    content = Column(Text)
-    role = Column(String(20))
-    create_time = Column(DateTime, default=func.now())
-
 
 # 学生画像表 students（替代原edu_profile）
 class Students(Base):
@@ -44,12 +33,12 @@ class Students(Base):
     updated_at = Column(DateTime, default=func.now(), onupdate=func.now(), comment="更新时间")
 
 
-# 学习记录表 learning_records
+# 学习记录表
 class LearningRecords(Base):
     __tablename__ = "learning_records"
 
-    id = Column(String(64), primary_key=True, comment="记录id，如 RU0001_000")
-    user_id = Column(String(50), comment="用户 id，如 U0001")
+    id = Column(String(64), primary_key=True, comment="记录id")
+    user_id = Column(String(50), comment="用户id")
     course = Column(String(200), comment="课程")
     chapter = Column(String(200), comment="章节")
     score = Column(Integer, comment="得分")
@@ -57,24 +46,9 @@ class LearningRecords(Base):
     problems_done = Column(Integer, comment="完成题目数")
     duration_minutes = Column(Integer, comment="持续分钟数")
     study_date = Column(Date, comment="学习日期")
-    time_slot = Column(String(20), comment="时间段，如 10:00-12:00")
-    raw_json = Column(JSON, comment="原始 JSON 数据（可选）")
+    time_slot = Column(String(20), comment="时间段")
+    raw_json = Column(JSON, comment="原始JSON数据")
     created_at = Column(DateTime, default=func.now(), comment="创建时间")
-
-# 资源存储表
-class EduResource(Base):
-    __tablename__ = "edu_resource"
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    user_id = Column(Integer)
-    resource_type = Column(String(30))
-    content = Column(Text)
-    progress = Column(Integer, default=0)
-    create_time = Column(DateTime, default=func.now())
-from sqlalchemy import Column, Integer, String, Text, ForeignKey, JSON, DateTime
-from sqlalchemy.sql import func
-from sqlalchemy.orm import relationship
-# 使用统一的 Base 注册（来自 database.connect）
-from database.connect import Base
 
 
 # 学习路径表
